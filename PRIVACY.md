@@ -1,51 +1,29 @@
-# Privacy Policy — Attention Pause
+# Attention Pause privacy policy
 
-_Last updated: September 2026_
+Updated December 23, 2026 · Version 1.1.1
 
-Attention Pause does not collect, store, transmit, or share any personal data.
+Attention Pause processes webcam frames on your device to pause and resume a video in the tab you select. There is no account, analytics service, remote inference or developer-operated data collection.
+
+**Still using version 1.0.0?** Camera processing also happens on your device in that version. When enabled, it can control multiple YouTube tabs, and the camera can stay active until you switch it off. The single-tab controls and optional playback counts described below apply to version 1.1.1.
 
 ## Camera
 
-The extension uses your webcam to determine whether you are looking at the
-screen. Each frame is analysed on your device and discarded immediately. Frames
-are never recorded, saved to disk, or transmitted anywhere.
+When you enable monitoring and a video plays, the extension requests video only. It never requests microphone audio. The local model estimates face presence, head direction and eye closure. Sleep mode uses eye closure to pause playback. If no face is detected, a brightness check helps distinguish absence from low light. The extension does not identify you, record footage, store frames or upload images.
 
-The only values derived from a frame are two head angles and an eyes-open
-estimate. These exist in memory for a fraction of a second and are not stored.
-No images, biometric templates, or identifying information are retained.
+The detector remains active during an automatic pause so it can tell when you return. It stops when you turn monitoring off, close the selected tab, or the selected page no longer has a playing or automatically paused video. Settings has a separate camera preview that you start explicitly. Stop it with Stop or leave the settings tab.
 
-## Data collection
+## Data in Chrome
 
-None. Specifically, Attention Pause does not collect personally identifiable
-information, health information, financial information, authentication
-information, personal communications, location, web history, or user activity.
-There is no analytics, no telemetry, and no crash reporting.
+- Browser session storage holds monitoring state, the selected tab and document IDs, detector status and the latest diagnostic reading when requested. Readings may include angles, lighting and an attention reason. Monitoring state clears when monitoring ends. The latest reading clears when playback monitoring stops.
+- Local storage holds preferences and your calibrated neutral head angles. Optional statistics count automatic pauses, successful automatic resumes and seconds rewound. They start off. Clear deletes the counters. Turning off statistics also deletes them. Reset all to defaults clears calibration and switches off statistics.
+- The extension checks the current site's address to determine compatibility and reads playback state locally. It does not save video titles, URLs or browsing history. It does not transmit settings or readings to a server.
 
-## Network
+## Access and controls
 
-The extension makes no network requests of any kind. The face detection model
-and runtime are bundled inside the extension package rather than downloaded, so
-nothing is fetched at runtime.
+YouTube site access lets the extension reconnect to the selected video tab after a reload. Other supported sites use temporary activeTab access. Scripting connects the player after you enable monitoring. When you open Settings from a video, its local extension URL can contain the numeric tab ID so the extension knows which tab to start. Offscreen runs the camera and bundled detection model. Storage keeps the local preferences and session state described above. The extension makes no external requests for detection or analytics. Opening the developer link visits an external website.
 
-## Local storage
-
-Your preferences — theme, sensitivity thresholds, and whether the feature is on
-— are stored locally in your browser using the Chrome storage API. They never
-leave your device.
-
-## Permissions
-
-- **Camera** — to detect whether you are looking at the screen.
-- **offscreen** — to run the camera and detection in a background document.
-- **storage** — to save your preferences locally.
-- **scripting** and **youtube.com host access** — to pause and resume video
-  elements on pages you are watching.
-
-## Revoking access
-
-Camera access can be revoked at any time through Chrome's site settings. Without
-it, the extension does nothing and video plays as normal.
+You can revoke camera access in Chrome’s site settings. Removing the extension deletes its Chrome storage.
 
 ## Contact
 
-Questions can be raised as an issue on the project's GitHub repository.
+Email [Chandanpreet Singh](mailto:chandanpreet707@gmail.com) with privacy questions.
